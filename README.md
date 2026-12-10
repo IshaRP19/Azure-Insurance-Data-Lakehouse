@@ -1,4 +1,4 @@
-# 🚀 Azure Data Engineer Portfolio
+# 🚀 Azure Data Engineer Portfolio 
 
 ### Transforming Raw Data into Strategic Assets
 *"Specializing in the design and delivery of high-performance Azure Data Lakehouse architectures that automate complex workflows and drive significant business value."*
