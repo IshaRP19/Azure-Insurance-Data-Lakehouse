@@ -1,0 +1,8 @@
+{
+  "name": "ds_control_db",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": { "referenceName": "ls_azuresql_control", "type": "LinkedServiceReference" },
+    "typeProperties": { "schema": "etl", "table": "ingestion_control" }
+  }
+}

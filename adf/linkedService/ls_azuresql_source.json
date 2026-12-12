@@ -1,0 +1,14 @@
+{
+  "name": "ls_azuresql_source",
+  "properties": {
+    "type": "AzureSqlDatabase",
+    "description": "Source RDBMS. The connection string lives in Key Vault; nothing secret is stored in this file.",
+    "typeProperties": {
+      "connectionString": {
+        "type": "AzureKeyVaultSecret",
+        "store": { "referenceName": "ls_keyvault", "type": "LinkedServiceReference" },
+        "secretName": "sql-source-connection-string"
+      }
+    }
+  }
+}

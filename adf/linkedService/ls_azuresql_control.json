@@ -1,0 +1,14 @@
+{
+  "name": "ls_azuresql_control",
+  "properties": {
+    "type": "AzureSqlDatabase",
+    "description": "Control database holding etl.ingestion_control (see adf/metadata/control_table.sql).",
+    "typeProperties": {
+      "connectionString": {
+        "type": "AzureKeyVaultSecret",
+        "store": { "referenceName": "ls_keyvault", "type": "LinkedServiceReference" },
+        "secretName": "sql-control-connection-string"
+      }
+    }
+  }
+}

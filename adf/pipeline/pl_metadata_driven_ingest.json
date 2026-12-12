@@ -1,0 +1,124 @@
+{
+  "name": "pl_metadata_driven_ingest",
+  "properties": {
+    "description": "Metadata-driven ingestion: reads etl.ingestion_control, copies every active table of one domain from its RDBMS into the lake landing zone (incremental by watermark), then runs the Databricks Bronze -> Silver -> Gold job.",
+    "parameters": {
+      "domain": { "type": "string", "defaultValue": "policy_admin" },
+      "run_date": { "type": "string", "defaultValue": "@formatDateTime(utcnow(), 'yyyyMMdd')" }
+    },
+    "activities": [
+      {
+        "name": "LookupControlTable",
+        "type": "Lookup",
+        "policy": { "timeout": "0.00:10:00", "retry": 2, "retryIntervalInSeconds": 30 },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "SELECT control_id, source_schema, source_table, load_type, watermark_column, last_watermark, landing_folder, file_prefix, file_format FROM etl.ingestion_control WHERE is_active = 1 AND domain = '@{pipeline().parameters.domain}'",
+              "type": "Expression"
+            }
+          },
+          "dataset": { "referenceName": "ds_control_db", "type": "DatasetReference" },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "ForEachSourceTable",
+        "type": "ForEach",
+        "dependsOn": [ { "activity": "LookupControlTable", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": {
+          "items": { "value": "@activity('LookupControlTable').output.value", "type": "Expression" },
+          "isSequential": false,
+          "batchCount": 5,
+          "activities": [
+            {
+              "name": "GetNewWatermark",
+              "type": "Lookup",
+              "policy": { "timeout": "0.00:10:00", "retry": 2, "retryIntervalInSeconds": 30 },
+              "typeProperties": {
+                "source": {
+                  "type": "AzureSqlSource",
+                  "sqlReaderQuery": {
+                    "value": "@if(equals(item().load_type, 'INCREMENTAL'), concat('SELECT MAX(', item().watermark_column, ') AS new_watermark FROM ', item().source_schema, '.', item().source_table), 'SELECT SYSUTCDATETIME() AS new_watermark')",
+                    "type": "Expression"
+                  }
+                },
+                "dataset": { "referenceName": "ds_source_rdbms", "type": "DatasetReference", "parameters": { "schema_name": "@item().source_schema", "table_name": "@item().source_table" } },
+                "firstRowOnly": true
+              }
+            },
+            {
+              "name": "CopyToLanding",
+              "type": "Copy",
+              "dependsOn": [ { "activity": "GetNewWatermark", "dependencyConditions": [ "Succeeded" ] } ],
+              "policy": { "timeout": "0.02:00:00", "retry": 2, "retryIntervalInSeconds": 60 },
+              "typeProperties": {
+                "source": {
+                  "type": "AzureSqlSource",
+                  "sqlReaderQuery": {
+                    "value": "@if(equals(item().load_type, 'INCREMENTAL'), concat('SELECT * FROM ', item().source_schema, '.', item().source_table, ' WHERE ', item().watermark_column, ' > ''', item().last_watermark, ''' AND ', item().watermark_column, ' <= ''', activity('GetNewWatermark').output.firstRow.new_watermark, ''''), concat('SELECT * FROM ', item().source_schema, '.', item().source_table))",
+                    "type": "Expression"
+                  },
+                  "partitionOption": "None"
+                },
+                "sink": {
+                  "type": "DelimitedTextSink",
+                  "storeSettings": { "type": "AzureBlobFSWriteSettings" },
+                  "formatSettings": { "type": "DelimitedTextWriteSettings", "quoteAllText": true, "fileExtension": ".csv" }
+                },
+                "enableStaging": false
+              },
+              "inputs": [ { "referenceName": "ds_source_rdbms", "type": "DatasetReference", "parameters": { "schema_name": "@item().source_schema", "table_name": "@item().source_table" } } ],
+              "outputs": [ { "referenceName": "ds_lake_landing", "type": "DatasetReference", "parameters": {
+                "folder": "@item().landing_folder",
+                "file_name": "@concat(item().file_prefix, '_', pipeline().parameters.run_date, '.', item().file_format)"
+              } } ]
+            },
+            {
+              "name": "UpdateWatermark",
+              "type": "SqlServerStoredProcedure",
+              "dependsOn": [ { "activity": "CopyToLanding", "dependencyConditions": [ "Succeeded" ] } ],
+              "linkedServiceName": { "referenceName": "ls_azuresql_control", "type": "LinkedServiceReference" },
+              "typeProperties": {
+                "storedProcedureName": "etl.usp_update_watermark",
+                "storedProcedureParameters": {
+                  "control_id": { "value": "@item().control_id", "type": "Int32" },
+                  "new_watermark": { "value": "@activity('GetNewWatermark').output.firstRow.new_watermark", "type": "DateTime" },
+                  "run_id": { "value": "@pipeline().RunId", "type": "String" },
+                  "rows_copied": { "value": "@activity('CopyToLanding').output.rowsCopied", "type": "Int64" }
+                }
+              }
+            },
+            {
+              "name": "LogFailure",
+              "type": "SqlServerStoredProcedure",
+              "dependsOn": [ { "activity": "CopyToLanding", "dependencyConditions": [ "Failed" ] } ],
+              "linkedServiceName": { "referenceName": "ls_azuresql_control", "type": "LinkedServiceReference" },
+              "typeProperties": {
+                "storedProcedureName": "etl.usp_log_failure",
+                "storedProcedureParameters": {
+                  "control_id": { "value": "@item().control_id", "type": "Int32" },
+                  "run_id": { "value": "@pipeline().RunId", "type": "String" },
+                  "error_message": { "value": "@activity('CopyToLanding').error.message", "type": "String" }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "RunLakehouseJob",
+        "type": "DatabricksJob",
+        "dependsOn": [ { "activity": "ForEachSourceTable", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.03:00:00", "retry": 1, "retryIntervalInSeconds": 120 },
+        "linkedServiceName": { "referenceName": "ls_databricks", "type": "LinkedServiceReference" },
+        "typeProperties": {
+          "jobId": "<databricks-job-id-of-insurance-lakehouse-daily>",
+          "jobParameters": { "as_of": "@pipeline().parameters.run_date" }
+        }
+      }
+    ],
+    "annotations": [ "insurance", "metadata-driven", "medallion" ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ds_source_rdbms",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": { "referenceName": "ls_azuresql_source", "type": "LinkedServiceReference" },
+    "parameters": { "schema_name": { "type": "string" }, "table_name": { "type": "string" } },
+    "typeProperties": {
+      "schema": { "value": "@dataset().schema_name", "type": "Expression" },
+      "table": { "value": "@dataset().table_name", "type": "Expression" }
+    }
+  }
+}

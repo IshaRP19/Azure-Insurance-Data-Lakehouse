@@ -1,0 +1,8 @@
+{
+  "name": "ls_adls_lakehouse",
+  "properties": {
+    "type": "AzureBlobFS",
+    "description": "ADLS Gen2 lake. Authenticates with the factory's managed identity (needs Storage Blob Data Contributor).",
+    "typeProperties": { "url": "https://<storageaccount>.dfs.core.windows.net" }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "ds_lake_landing",
+  "properties": {
+    "type": "DelimitedText",
+    "linkedServiceName": { "referenceName": "ls_adls_lakehouse", "type": "LinkedServiceReference" },
+    "parameters": { "folder": { "type": "string" }, "file_name": { "type": "string" } },
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "lakehouse",
+        "folderPath": { "value": "@concat('landing/', dataset().folder)", "type": "Expression" },
+        "fileName": { "value": "@dataset().file_name", "type": "Expression" }
+      },
+      "columnDelimiter": ",",
+      "firstRowAsHeader": true,
+      "quoteChar": "\""
+    }
+  }
+}
