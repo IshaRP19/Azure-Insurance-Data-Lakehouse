@@ -1,0 +1,15 @@
+policy_id,customer_id,product_code,start_date,end_date,premium_amount,status,agent_id,state,updated_at,_source_file,_source_system,dq_errors
+,C000288,AUTO,2025-07-25,2026-07-25,591.98,ACTIVE,A036,GJ,2025-07-25T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,MISSING_POLICY_ID
+P0000005,C000174,HOME,2025-02-19,2026-02-19,-947.29,ACTIVE,A024,DL,2025-02-19T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,NEGATIVE_PREMIUM
+P0000006,C000021,HOME,2025-09-18,2026-09-18,-306.63,ACTIVE,A009,WB,2025-09-18T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,NEGATIVE_PREMIUM
+P0000007,C000311,HEALTH,2025-09-23,2026-09-23,-3179.40,ACTIVE,A009,WB,2025-09-23T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,NEGATIVE_PREMIUM
+,C000136,LIFE,2025-01-14,2026-01-14,3881.45,ACTIVE,A038,TN,2025-01-14T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,MISSING_POLICY_ID
+P0000014,C000288,AUTO,2025-03-12,2026-03-12,N/A,ACTIVE,A031,UP,2025-03-12T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,INVALID_PREMIUM
+P0000015,C000273,LIFE,2025-03-30,2026-03-30,N/A,ACTIVE,A023,GJ,2025-03-30T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,INVALID_PREMIUM
+P0000021,C000301,HOME,2025-02-25,2025-02-15,549.10,ACTIVE,A004,TN,2025-02-25T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,END_BEFORE_START
+P0000022,C000170,HOME,2025-01-27,2025-01-17,1146.70,ACTIVE,A007,DL,2025-01-27T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,END_BEFORE_START
+,C000155,HEALTH,2025-05-17,2026-05-17,2247.38,EXPIRED,A037,MH,2025-05-17T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,MISSING_POLICY_ID
+P0000041,C000297,LIFE,2025-01-02,2026-01-02,-662.91,ACTIVE,A028,WB,2025-01-02T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,NEGATIVE_PREMIUM
+P0000051,C000375,XXXX,2025-04-30,2026-04-30,2474.00,LAPSED,A037,WB,2025-04-30T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,UNKNOWN_PRODUCT
+P0000052,C000339,XXXX,2025-06-04,2026-06-04,901.56,LAPSED,A027,GJ,2025-06-04T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,UNKNOWN_PRODUCT
+P0000053,C000303,XXXX,2025-02-01,2026-02-01,3566.97,ACTIVE,A012,UP,2025-02-01T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/policies_20260101.csv,policy_admin,UNKNOWN_PRODUCT

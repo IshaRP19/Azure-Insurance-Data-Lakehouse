@@ -1,0 +1,7 @@
+customer_id,first_name,last_name,dob,email,state,updated_at,_source_file,_source_system,dq_errors
+,Liam,Mehta,1952-05-19,liam.mehta4@example.com,TN,2025-10-07T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/customers_20260101.csv,policy_admin,MISSING_CUSTOMER_ID
+,Omar,Patil,1982-03-17,omar.patil8@example.com,WB,2025-05-16T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/customers_20260101.csv,policy_admin,MISSING_CUSTOMER_ID
+C000012,Anaya,Patil,1970-11-20,not-an-email,KA,2025-07-14T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/customers_20260101.csv,policy_admin,INVALID_EMAIL
+C000013,Vihaan,Reddy,1982-09-24,missing-at-sign.example.com,DL,2025-07-09T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/customers_20260101.csv,policy_admin,INVALID_EMAIL
+C000016,Omar,Gupta,2099-01-01,omar.gupta16@example.com,TN,2025-06-16T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/customers_20260101.csv,policy_admin,DOB_IN_FUTURE
+C000017,Diya,Khan,1800-05-05,diya.khan17@example.com,WB,2025-07-25T08:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/policy_admin/customers_20260101.csv,policy_admin,DOB_IMPLAUSIBLE

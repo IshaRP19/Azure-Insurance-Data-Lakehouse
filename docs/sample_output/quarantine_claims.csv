@@ -1,0 +1,16 @@
+adjuster_id,approved_amount,claim_date,claim_id,claim_type,claimed_amount,loss_date,policy_id,status,updated_at,_source_file,_source_system,dq_errors
+ADJ006,5214.22,2025-11-14,,BURGLARY,8161.03,2025-11-13,P0000177,PAID,2025-11-14T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,MISSING_CLAIM_ID
+ADJ025,1531.49,2025-05-15,CL0000006,ACCIDENTAL,2344.07,2025-05-01,P9000005,PAID,2025-05-15T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,ORPHAN_POLICY
+ADJ023,0.00,2025-12-18,CL0000007,DEATH_BENEFIT,910.36,2025-12-03,P9000006,OPEN,2025-12-19T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,ORPHAN_POLICY
+ADJ009,0.00,2025-10-26,CL0000008,GLASS,6292.75,2025-10-11,P9000007,UNDER_REVIEW,2025-10-27T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,ORPHAN_POLICY
+ADJ023,0.00,2025-07-16,,DEATH_BENEFIT,5572.73,2025-07-11,P0000422,OPEN,2025-07-17T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,MISSING_CLAIM_ID
+ADJ015,2761.56,2025-03-29,CL0000011,HOSPITALISATION,-3384.73,2025-03-10,P0000543,PAID,2025-03-29T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,NEGATIVE_CLAIMED_AMOUNT
+ADJ016,0.00,2025-08-06,CL0000012,WATER_DAMAGE,-1191.58,2025-07-31,P0000284,UNDER_REVIEW,2025-08-06T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,NEGATIVE_CLAIMED_AMOUNT
+ADJ011,461.89,2025-12-08,CL0000013,WATER_DAMAGE,-675.44,2025-12-07,P0000164,APPROVED,2025-12-09T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,NEGATIVE_CLAIMED_AMOUNT
+ADJ002,0.00,2025-12-22,,HOSPITALISATION,8104.62,2025-12-04,P0000153,REJECTED,2025-12-23T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,MISSING_CLAIM_ID
+ADJ003,480.92,2025-11-24,CL0000031,GLASS,559.69,2025-11-29,P0000375,APPROVED,2025-11-24T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,LOSS_AFTER_CLAIM_DATE
+ADJ023,4428.92,2025-08-08,CL0000032,SURGERY,4948.78,2025-08-13,P0000142,PAID,2025-08-08T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,LOSS_AFTER_CLAIM_DATE
+ADJ023,0.00,2025-08-27,,COLLISION,4212.15,2025-08-18,P0000152,UNDER_REVIEW,2025-08-28T10:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260101.json,claims,MISSING_CLAIM_ID
+ADJ016,1072.42,2025-08-06,CL0000012,WATER_DAMAGE,-1191.58,2025-07-31,P0000284,PAID,2026-01-02T09:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260102.json,claims,NEGATIVE_CLAIMED_AMOUNT
+ADJ012,5659.54,2025-05-29,CL0000126,ACCIDENTAL,6446.78,2025-05-16,P0000051,PAID,2026-01-02T11:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260102.json,claims,ORPHAN_POLICY
+ADJ019,7787.12,2025-04-17,CL0000138,WATER_DAMAGE,8454.41,2025-04-05,P0000005,PAID,2026-01-02T11:00:00,file:/home/claude/azure-insurance-data-lakehouse/data/sample/claims/claims_20260102.json,claims,ORPHAN_POLICY
