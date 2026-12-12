@@ -1,0 +1,35 @@
+// Power BI semantic model: connect to Synapse serverless (insurance_gold) in Import or DirectQuery mode.
+// Tables: vw_fact_claims, vw_fact_billing, vw_policy_kpis, vw_loss_ratio  (relationships: product_code, policy_state)
+
+Claims Count = COUNTROWS ( vw_fact_claims )
+
+Total Claimed = SUM ( vw_fact_claims[claimed_amount] )
+
+Total Approved = SUM ( vw_fact_claims[approved_amount] )
+
+Approval Ratio = DIVIDE ( [Total Approved], [Total Claimed] )
+
+Avg Days To Report = AVERAGE ( vw_fact_claims[days_to_report] )
+
+Open Claims =
+CALCULATE ( [Claims Count], vw_fact_claims[status] IN { "OPEN", "UNDER_REVIEW" } )
+
+Billed = SUM ( vw_fact_billing[amount_due] )
+
+Collected =
+SUMX ( vw_fact_billing, MIN ( vw_fact_billing[amount_paid], vw_fact_billing[amount_due] ) )
+
+Collection Rate = DIVIDE ( [Collected], [Billed] )
+
+Overdue Amount =
+CALCULATE ( SUM ( vw_fact_billing[outstanding_amount] ), vw_fact_billing[is_overdue] = TRUE () )
+
+Active Policies = SUM ( vw_policy_kpis[active_policies] )
+
+Active Premium = SUM ( vw_policy_kpis[active_premium] )
+
+Loss Ratio = DIVIDE ( SUM ( vw_loss_ratio[paid_claims] ), SUM ( vw_loss_ratio[premium_written] ) )
+
+Claims Count MoM % =
+VAR prev = CALCULATE ( [Claims Count], DATEADD ( 'Date'[Date], -1, MONTH ) )
+RETURN DIVIDE ( [Claims Count] - prev, prev )
