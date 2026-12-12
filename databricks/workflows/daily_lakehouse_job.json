@@ -1,0 +1,56 @@
+{
+  "name": "insurance-lakehouse-daily",
+  "description": "Bronze -> Silver -> Gold -> optimize. Triggered by Azure Data Factory after the day's files have landed (Jobs API 2.1).",
+  "max_concurrent_runs": 1,
+  "timeout_seconds": 7200,
+  "parameters": [
+    {"name": "catalog", "default": "insurance"},
+    {"name": "storage_root", "default": "abfss://lakehouse@<storageaccount>.dfs.core.windows.net"},
+    {"name": "as_of", "default": ""}
+  ],
+  "job_clusters": [
+    {
+      "job_cluster_key": "etl",
+      "new_cluster": {
+        "spark_version": "15.4.x-scala2.12",
+        "node_type_id": "Standard_DS4_v2",
+        "autoscale": {"min_workers": 2, "max_workers": 8},
+        "azure_attributes": {"availability": "SPOT_WITH_FALLBACK_AZURE"},
+        "spark_conf": {
+          "spark.sql.adaptive.enabled": "true",
+          "spark.sql.adaptive.skewJoin.enabled": "true",
+          "spark.databricks.io.cache.enabled": "true"
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {"task_key": "bronze_policy_admin", "job_cluster_key": "etl",
+     "notebook_task": {"notebook_path": "databricks/bronze/01_bronze_policy_admin", "source": "GIT"}},
+    {"task_key": "bronze_claims", "job_cluster_key": "etl",
+     "notebook_task": {"notebook_path": "databricks/bronze/02_bronze_claims", "source": "GIT"}},
+    {"task_key": "bronze_billing", "job_cluster_key": "etl",
+     "notebook_task": {"notebook_path": "databricks/bronze/03_bronze_billing", "source": "GIT"}},
+    {"task_key": "silver_policy_admin", "job_cluster_key": "etl",
+     "depends_on": [{"task_key": "bronze_policy_admin"}],
+     "notebook_task": {"notebook_path": "databricks/silver/04_silver_policy_admin", "source": "GIT"}},
+    {"task_key": "silver_claims", "job_cluster_key": "etl",
+     "depends_on": [{"task_key": "bronze_claims"}, {"task_key": "silver_policy_admin"}],
+     "notebook_task": {"notebook_path": "databricks/silver/05_silver_claims", "source": "GIT"}},
+    {"task_key": "silver_billing", "job_cluster_key": "etl",
+     "depends_on": [{"task_key": "bronze_billing"}, {"task_key": "silver_policy_admin"}],
+     "notebook_task": {"notebook_path": "databricks/silver/06_silver_billing", "source": "GIT"}},
+    {"task_key": "gold_facts", "job_cluster_key": "etl",
+     "depends_on": [{"task_key": "silver_claims"}, {"task_key": "silver_billing"}],
+     "notebook_task": {"notebook_path": "databricks/gold/07_gold_facts", "source": "GIT"}},
+    {"task_key": "gold_kpis", "job_cluster_key": "etl",
+     "depends_on": [{"task_key": "gold_facts"}],
+     "notebook_task": {"notebook_path": "databricks/gold/08_gold_kpis", "source": "GIT"}}
+  ],
+  "git_source": {
+    "git_url": "https://github.com/IshaRP19/Azure-Insurance-Data-Lakehouse",
+    "git_provider": "gitHub",
+    "git_branch": "main"
+  },
+  "email_notifications": {"on_failure": ["data-platform-alerts@example.com"]}
+}
